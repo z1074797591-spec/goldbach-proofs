@@ -1,6 +1,6 @@
 # 可导入的 Lean 工具模块（2026-11-29）
 
-本目录记录九个新的**工具模块**。它们只依赖仓库已入库的已核验模块和 Mathlib，在锁定工具链
+本目录记录独立的**工具模块**。它们只依赖仓库已入库的已核验模块和 Mathlib，在锁定工具链
 Lean `v4.36.0`、Mathlib `fc4f59e5` 下通过 `lake build`，`#print axioms` 只出现
 `[propext, Classical.choice, Quot.sound]`。模块名符合平台对社区模块的格式要求
 （`Conjectures.<课题>.<引理>`），其他用户在自己的证明文件顶部单独写一行 `import <模块名>` 即可使用。
@@ -16,8 +16,9 @@ Lean `v4.36.0`、Mathlib `fc4f59e5` 下通过 `lake build`，`#print axioms` 只
 | `Conjectures.Goldbach.ConvolutionBasics` | 任意权卷积的对称性、Cauchy–Schwarz 上界与支撑截断 | 无（仅 Mathlib） |
 | `Conjectures.Goldbach.HighWeightMajorUpperToGoldbach` | 主弧下界 + 截断权主弧上界 + 预算 ⇒ 单点素数对 | `MinorBilinearSupport`, `WeightArcSplit`, `LogCorrelationIff`（5 个） |
 | `Conjectures.Goldbach.MajorBilinearSupport` | 主弧侧双线性型：弧长界、ℓ¹ 上界与截断权的主弧转移 | `WeightArcSplit`, `CircleCoefficient`（2 个） |
+| `Conjectures.Goldbach.Type2PrimePowerRemoval` | 两个参数化除数频带的素数幂替换误差 | `FrontierType2B2B4`、`Type2PrimePowerSupport`（共 2 个） |
 
-九个模块的社区依赖闭包都远小于平台上限 16。
+表中模块的社区依赖闭包均小于平台上限 16。
 
 ## 1. `MinorBilinearSupport`：任意截断的次弧双线性工具
 
@@ -167,7 +168,53 @@ example (n K : ℕ) (hn : 1 ≤ n) (hK : K ≤ n) :
 `measure_arcs_le`、`measureReal_arcs_le`、`norm_arcs_integral_le`、`majorB_self`、`majorB_sub_left/right`、
 `majorB_comm`、`majorU_rest`、`norm_majorB_le`、`sum_abs_cutU_le`、`sum_abs_w_le`。
 
-## 10. 如何核验与使用
+## 10. `Type2PrimePowerRemoval` — 两个除数频带的素数幂消除
+
+对任意可测积分集合，以及两组满足
+`U ≤ Lᵢ ≤ Bᵢ ≤ n^(2/3)` 的除数截断，主定理
+`Conjectures.Goldbach.Type2PrimePowerRemoval` 给出两边同时把冯·曼戈尔特权限制到素数时的交叉积分误差
+`Kε · n^(11/12+ε)`。常数对 `n ≥ 1`、两组截断和积分集合一致。取 `ε = 1/48`
+得到 `O(n^(15/16))`。素数权保留 `log p`，在高次素数幂上取零。
+
+### 证明来源与复用范围
+
+- [`Type2PrimePowerSupport`](../../lean/Conjectures/Goldbach/Type2PrimePowerSupport.lean) 控制一个前缀中因素数幂而改变的系数支撑。本工具用两个前缀的差得到任意子带的支撑界。
+- [`FrontierType2B2B4`](../../lean/Conjectures/Goldbach/FrontierType2B2B4.lean) 提供有限 Fourier 和、Parseval、带尺度的 Young 不等式及除数函数增长界。双线性展开和两个能量预算将支撑界转为积分误差。
+- 单个频带系数的一致上界沿用 [`Type2FixedTargetReciprocalError`](../../lean/Conjectures/Goldbach/Type2FixedTargetReciprocalError.lean) 的 `band_uniform_bound` 思路。该文件不是导入依赖。[`MinorPowerReplacementLtwo`](../../lean/Conjectures/Goldbach/MinorPowerReplacementLtwo.lean) 是固定高权截断的相关结果。
+
+这是已核验估计的组合与参数化。它将素数幂校正封装在同一入口，留下仅含素数权的交叉积分供调用方估计。
+
+### 使用示例
+
+在另一个 Lean 文件中写入以下内容。最后一行用 `ε = 1/48` 实例化，显示存在一个对所有 `n` 一致的常数，误差指数为 `11/12 + 1/48 = 15/16`。
+
+```lean
+import Conjectures.Goldbach.Type2PrimePowerRemoval
+
+open Conjectures.Goldbach.Type2PrimePowerRemoval_aux
+
+#check Conjectures.Goldbach.Type2PrimePowerRemoval
+#check bandSupport
+#check transitionCore (1 / 48 : ℝ) (by norm_num)
+```
+
+`_aux` 公开了 `primeWeight`、`band`、`correlation`、子带支撑界 `bandSupport`、
+通用估计 `quantitative` 和深次弧频带特化 `transitionCore`。
+
+### 核验与状态
+
+使用 Lean `4.36.0` 和 Mathlib `fc4f59e5`。静态守卫、两个社区依赖的闭包检查、
+模块构建、公理审计和独立导入测试均通过。主定理仅依赖
+`propext`、`Classical.choice` 和 `Quot.sound`。从仓库根目录复跑以下命令。
+
+```sh
+python .agents/skills/goldbach-lean-tools/scripts/verify_tool.py Conjectures.Goldbach.Type2PrimePowerRemoval --smoke
+```
+
+贡献者为 [z1074797591-spec](https://github.com/z1074797591-spec)。模块随独立工具贡献申请审核，
+待维护者决定是否收录到主分支和受信模块索引。
+
+## 11. 如何核验与使用
 
 ```sh
 cd lean && lake build Conjectures.Goldbach.MinorBilinearSupport
@@ -177,7 +224,7 @@ python tools/check_goldbach_tool.py Conjectures.Goldbach.MinorBilinearSupport
 `tools/check_goldbach_tool.py` 用与 `tools/goldbach.py` 相同的静态守卫检查文件（禁用记号、import 头、
 定理数量、2 MiB 上限），并打印社区依赖闭包及其大小。
 
-## 11. 状态
+## 12. 状态
 
 九个文件都在本地锁定工具链下编译通过，并已通过静态守卫。它们尚未进入线上受信模块索引
 （`verified-imports.json`）：要让其他用户在线上 `import`，需要按平台流程把模块合并到 `main`
@@ -187,7 +234,7 @@ python tools/check_goldbach_tool.py Conjectures.Goldbach.MinorBilinearSupport
 
 ## English
 
-Nine importable tool modules derived from verified modules only (Lean `v4.36.0`, Mathlib
+Importable tool modules derived from verified modules only (Lean `v4.36.0`, Mathlib
 `fc4f59e5`, axioms `[propext, Classical.choice, Quot.sound]`).
 
 1. **`MinorBilinearSupport`** — parametric cutoff `K` for the minor-arc bilinear form: explicit
@@ -222,6 +269,21 @@ Nine importable tool modules derived from verified modules only (Lean `v4.36.0`,
    `majorU n (restU K u) = majorU n u − 2 majorB n u (cutU K u) + majorU n (cutU K u)`; with
    `K = ⌊n^(1/3)⌋` the low-part terms are `o(n)`, so a major-arc upper bound for the full weight
    yields one for the truncated weight.
+
+10. **`Type2PrimePowerRemoval`** — replaces von Mangoldt by the prime log weight in two
+    parametrized divisor bands. For any measurable integration set and endpoints
+    `U ≤ Lᵢ ≤ Bᵢ ≤ n^(2/3)`, the error is at most `Kε · n^(11/12+ε)`, uniformly
+    in `n ≥ 1`, the endpoints, and the set. The example above uses `transitionCore`
+    with `ε = 1/48` for an error of order `n^(15/16)`.
+    `Type2PrimePowerSupport` bounds the changed support in each prefix.
+    `FrontierType2B2B4` supplies finite Parseval, scaled Young, and divisor growth.
+    The coefficient estimate follows the approach in `Type2FixedTargetReciprocalError`.
+    The `_aux` namespace exposes the band and correlation definitions, a support bound,
+    and the general and specialized estimates. The two checked community dependencies
+    yield a locally verified module with three standard axioms. The module leaves the
+    correlation with the prime weights as the remaining analytic input. Contributor:
+    [z1074797591-spec](https://github.com/z1074797591-spec). Maintainer review and
+    trusted-index admission are pending.
 
 Check with `cd lean && lake build <module>` and
 `python tools/check_goldbach_tool.py <module>` (static guard plus community dependency closure).
