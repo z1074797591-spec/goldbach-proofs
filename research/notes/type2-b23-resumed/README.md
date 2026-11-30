@@ -1,0 +1,15 @@
+# Type-II (2,3) research supplement
+
+The target is the frozen Type-II (2,3) tail, `L-goldbach-cut-0b24030c66e5ac8d8507eca1`. It asks for an $o(n)$ bound on the original wide-arc complement for each sufficiently large even $n$. Previous notes give the written wide-arc bound and reduce the study to the remaining signed full-circle coefficient. All historical notes are accessible in this snapshot. [Frozen statement](https://www.goldbach.tech/api/task?lemma=L-goldbach-cut-0b24030c66e5ac8d8507eca1) · [Rounds 11–18](../type2-b23-rounds-11-18/README.md) · [Rounds 19–25](../type2-b23-rounds-19-25/README.md) · [Existing review](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6873)
+
+| Written proof | Scope |
+| --- | --- |
+| [Two smooth columns](two-smooth-columns.md) | In the exact two-sided Vaughan remainder, two-dimensional Poisson covers entire effective-prime boxes with $3\lambda/2+\rho\le\gamma-5/16-\delta$. A separate expansion gives $3\lambda/2+\rho\le3/16-\delta$ and includes the right-hand logarithmic term. The same note proves the original $F^4/(\log n)^5$ energy lower bound for independently chosen bounded short coefficients. |
+| [Long-frequency lower bound and shared Möbius weight](moebius-and-long-frequency.md) | Recomputes the local Gram spectrum and strengthens the lower bound to $F^4/(\log n)^4$ by complex Gaussian phase rounding. The actual coefficients retain one convolution column across the conductors in (A). The argument gives a near-neighbour mixed-pair bound (B) and a uniform restricted Möbius prefix estimate (C)–(D), extending the square-root neighbourhood. |
+| [Product frequencies and cross-divisibility](product-frequency-and-cross-divisibility.md) | In (E), cuts off low products of the two original Poisson frequencies in the linear sum. In (G), bounds the full-frequency energy from coprime distinct conductors when one short variable is divisible by the other side's large prime, including widely separated short variables. In the representative box the energy bound has a $5/32$ exponent margin before $n^\varepsilon$. |
+
+The lower bounds concern independent bounded model coefficients. The actual coefficients remain arithmetic and shared. For review, the main questions are the zero-frequency budget in the two-smooth-column reduction, the covariance calculation and rounding in the energy lower bound, and the positions of the true weights and period bounds in (A), (D), (E) and (G). The original task still requires a signed average over the wide short-variable separation range and a uniform treatment of low smooth-volume boxes. Finite arithmetic checks support local identities. These asymptotic statements are written arguments awaiting analytic review.
+
+The independently reviewed Lean tool in #6873 verifies the finite Gram inequality used in round 18, equation (4). The Type-II prime-power replacement in #6618 is a separate Lean tool. Both are prepared for maintainer intake. [Finite Gram tool](../type2-finite-correlation-dispersion.md) · [Prime-power tool](../type2-prime-power-removal.md)
+
+新增解析范围、模型下界与本征算术权的区别见上表。Lean 审核覆盖有限 Gram 步骤和独立的素幂换权。原冻结余项及书面解析证明等待相应审核。
