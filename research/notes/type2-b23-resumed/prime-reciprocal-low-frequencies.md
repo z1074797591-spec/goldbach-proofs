@@ -4,7 +4,7 @@ We keep the original signed linear term at a fixed even target and complete only
 \[
 0<|h|\le n^{\min(3/16,\;79/480+2\rho/3)-\delta}.
 \]
-The Type-II estimate groups the frequency \(h\), left divisor \(c_*\), and one Vaughan factor \(m\) into the single residue \(h\overline{c_*m}\). The collision bound follows by counting integer products \(h c_*'m'\) in residue classes. The low-frequency estimate retains the genuine prime coefficients before Vaughan's identity and the complete primitive-conductor correction. The same proof applies to the ordinary completion and the single-label completion, including the branch in which the label divides the left divisor. Section 5 also gives a separate all-frequency Type-I budget and a shorter low-frequency cutoff for the ensuing two-factor remainder. The higher frequencies and the frozen lemma remain open.
+The Type-II estimate groups the frequency \(h\), left divisor \(c_*\), and one Vaughan factor \(m\) into the single residue \(h\overline{c_*m}\). The collision bound follows by counting integer products \(h c_*'m'\) in residue classes. The low-frequency estimate retains the genuine prime coefficients before Vaughan's identity and the complete primitive-conductor correction. The same proof applies to the ordinary completion and the single-label completion, including the branch in which the label divides the left divisor. Section 5 also gives a separate all-frequency Type-I budget and a shorter low-frequency cutoff for the ensuing two-factor remainder. Section 6 gives a power-saving zero-frequency bound for dispersion in the long Vaughan factor. The nonzero correlations and the frozen lemma remain open.
 
 固定原目标 \(n\)，继承原高导子线性和及其单标签式。只完成左侧普通整数列，右侧仍为真素数 \(p\)。Vaughan 分拆后，将一个素数因子变量、左 Möbius 步长和未完成的频率合在同一个模分数中。下文给出直接从原线性和删除一段低频的幂次估计。该估计自身使用经典 Vaughan 恒等式、Weil 界及有限正交。从单标签式出发时，原单标签归约仍使用 OpenAI 已公开的 Dirichlet \(7/8\) 无零定理。[原线性和 (2)、单标签 (14)、联合 CRT (15)](prime-dispersion-near-ratio-transport.md) · [Vaughan 恒等式的标准形式及 Kloosterman 完成](https://arxiv.org/pdf/1301.6372) · [OpenAI 无零定理](https://github.com/openai/math/blob/main/lean/docs/003.md)
 
@@ -129,3 +129,43 @@ $$
 同一盒还可以采用独立的完整 Type-I 归约。直接在未完成的 (2) 前原本原和中作 Vaughan 分解，每个固定原 \(j,m\) 的 \(u\) 前缀在模 \(f\) 完整周期均值为零，因每个本原角色非主，且 \((jm,f)>1\) 时整项为零。单位延拓的 \(\sum_{x\bmod f}|\Pi_f(x;N)|\le 2^{\omega(f)}\)，来自局部投影的绝对和。如保留 \(u\) 对 \(v/d\) 及 \(n\) 的互素掩膜，先对相应除数容斥，重标步长仍与 \(f\) 互素。因此每个 \(u\) 前缀只付 \(n^\varepsilon\)，原锐 \(p\) 与乘积窗在固定 \(j,q\) 时只是区间。外族的绝对权质量为 \(\ll_\varepsilon n^\varepsilon F\)，因为 \(q,d\) 的数目为 \(O(F)\)，而 \(v/d\) 为调和和。用原 \(j\) 列权的绝对预算和原物理素幂误差，整个 Type-I 付 \(O_\varepsilon(n^\varepsilon J F K^2)\)，素幂另由物理和的除数界付 \(O_\varepsilon(n^\varepsilon J\sqrt P)\)。后者对固定素幂和 \(j\) 数 \(q\mid N-jp\)，并用投影常数项和小导子的绝对调和预算。这给 \(K<n^{19/160-\delta}\) 的另一选择，完整 Type-I 可移除。用同一未搬运的一维完成把 (5)–(7) 应用于 Type-II，可同时删除 \(B\le n^{19/160+\rho-\delta'}\) 的频率（取 \(0<\delta<\delta'\) 足够小）。这是较窄的低频截断，但剩余 \(p\) 权已是两条 \(>K\) 的卷积列。它与式 (8) 是两个各自完整的归约。
 
 有限核验覆盖 1,920 个局部 CRT 与联合频率式、480 个分数与整数乘积的碰撞等式、101 组精确有理指数。解析预算由以上证明给出。
+
+## 6. Type-II 长因子再分散的完整零频
+
+在 §5 末尾的完整 Type-I 归约后，对剩余真权使用 \(p=mu\)、\(m\asymp M,\ u\asymp T=P/M\)，固定 \(R,B,M\) 三个二分尺度。这里 \(B\) 是 \(|h|\) 的上界，允许任意其内的频段。Vaughan 的 \(u\) 系数 \(\beta(u)\) 可在所有 \(q,v,d,g,l\) 行共用，因切点和因子方向已固定。其平方和 \(\ll_\varepsilon n^\varepsilon T\)。下文用于未搬运的原余项。同一计算适用于单标签形式中 (u) 系数共用的 Type-II 行。每行对 \(u\) 的快速核为
+\(1_{(u,g_1)=1}e_{g_1}(a\bar u)\)，其中 \(a=-N h\,\overline{l c_* m}\) 为单位。窗的 \(u\) 依赖留在核外，原乘积窗也在其中。以下估计直接使用 §4 的光滑窗，无需在 \(u\) 上作一个依赖行的硬截断。
+
+对 \(u\) 作 Cauchy–Schwarz，展开后在每对核上以 \(D=[g_1,g_1']\) 对 \(u\) 作 Poisson。快相位变成 \(e_D(A\bar u)\)，其中
+\(A=(D/g_1)a-(D/g_1')a'\)。零频等于 \(c_D(A)/D\) 乘配对窗积分。积分在上述尺度上统一为 \(O_\varepsilon(n^\varepsilon T)\)。记总相关中的零频为 \(\mathcal Z\)，则
+
+$$
+ |\mathcal Z|\ll_\varepsilon n^\varepsilon T(JBM)^2
+            \left(\frac1{Q^2}+\frac1{QBRM}\right).
+ \tag{9}
+$$
+
+若 \(q\ne q'\)，则 \(A\) 在两个大素因子上都为单位。由 \(D\) 平方自由，零频均值的绝对值至多 \(1/(qq')\)。固定 \(q\) 时，式 (7) 的所有外权（含 \(1/g_1\) 和 \(1/r\)）总质量 \(\ll_\varepsilon n^\varepsilon/q\)，而每行内有 \(O(BRM)\) 个 \((h,c_*,m)\)，乘回 \(J/R\) 就给总质量 \(\ll_\varepsilon n^\varepsilon JBM\)。异 \(q\) 部分因此由 (9) 第一项控制。
+
+若 \(q=q'\) 且 \(q\nmid A\)，均值至多 \(1/q\)，两行外权合并后再用 \(\sum_{q\asymp Q}q^{-2}\ll Q^{-1}\)。若 \(q\mid A\)，写 \(g_1=qd_1,\ g_1'=qd'_1\)，则相等条件是
+
+$$
+ h\,\overline{d_1 l c_* m}
+     \equiv h'\,\overline{d'_1 l' c_*'m'}\pmod q .
+ \tag{10}
+$$
+
+固定每行的 \(d_1,l\)，它们只是同一模分数族的单位重标。由 (4) 在模 \(q\) 下的计数及两行的 Cauchy–Schwarz，每对固定行满足 (10) 的绝对权质量至多 \(n^\varepsilon BRM(1+BRM/q)\)。此支路取零频均值绝对值至多一，除以全对数目量级 \((BRM)^2\) 后相当于 \(1/(BRM)+1/q\)。结合相同 \(q\) 的外权平方和即得 (9)。若使用标签权，行外 \(t,t'\) 仍由概率质量支付。
+
+将 (9) 代回 Cauchy–Schwarz，可给零频分配线性误差预算
+
+$$
+ \ll_\varepsilon n^\varepsilon X
+           \left(\frac BQ+\sqrt{\frac{B}{QRM}}\right).
+ \tag{11}
+$$
+
+在代表盒，甚至包含 \(l\le Y\) 的自然第一完成上端 \(B\ll F RY/J\)（允许亚幂放大），其指数最多 \(31/80<9/20\)。式 (11) 给统一幂次节省。因此可把目标集中在第二次完成的非零相关，所需平方预算为 \(O_\eta(n^{-\eta}X^2/T)\)。二次完成中，最大约分模可达 \(F^2\)，平衡因子 \(M\asymp T\asymp \sqrt P\) 的自然频段可到 \(F^2/T=n^{13/20+o(1)}\)。
+
+前面的逐导子估计在 \(l=1,\ B\asymp FR/J\) 时，即使把 (5) 的两个剩余类密度因子都取为一，(6) 的首项仍是 \(F^2/X=n^{1/40+o(1)}\)。因此还须证明跨模的有符号估计，或改换完成顺序。以上零频界已处理同 \(q\) 的模分数碰撞，且没有对目标 \(n\) 取平均。
+
+§6 另有 5,184 组异模与同大素因子 CRT 关系核验，以及三组自然频段的精确有理指数核验。
