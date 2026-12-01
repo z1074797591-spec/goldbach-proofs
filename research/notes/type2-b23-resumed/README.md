@@ -61,3 +61,5 @@ The [frequency-band estimate and lower bound](long-factor-frequency-bands.md) re
 ## The original moving cell and targets divisible by many small primes
 
 The [full proof](moving-cell-moment-and-primorial-targets.md) gives a dyadic second moment $\ll X^{8/3+\varepsilon}$ for the original moving minor-arc coefficient. Combining it with a progression count under the Dirichlet $7/8$ theorem gives simultaneous power saving and positive four-prime mass $\gg n\log\log n$ on a family of highly divisible even targets. The positive subfamily has an explicit asymptotic for every even modulus up to $X^{41/80-\eta}$.
+
+Section 5 also obtains simultaneous $\gg n\log\log n$ positive mass and power saving using only classical zero-free regions. It retains the entire primorial up to $(\log X)^{1/3}$. Choosing a prime or a product of two rough primes in the third band makes the possible exceptional-character main term nonnegative.
