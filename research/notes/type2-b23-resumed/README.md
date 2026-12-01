@@ -33,3 +33,11 @@ The [written proof](prime-dispersion-slope-coincidences.md) groups \((q,j)\) by 
 The new counting estimates use additive large sieve and finite lattice geometry. The application to the complete right weight uses the preceding restoration step and its stated OpenAI zero-free input. A separate left-weight average removes the constant term at the large prime and gives the common reciprocal spectrum in (14), with zero frequency absent between distinct large primes. The signed nonzero-frequency estimate for separated slopes and small common factors, and the original frozen lemma, remain open.
 
 新增证明在不平均目标偶数的条件下，整频结算大素因子近邻、实斜率近邻和右加性导子上的模斜率重合。审核请着重核对式 (7)–(9) 的局部密度及式 (10) 后的真实权转移。
+
+## Twisted characters and multiplicative finite differences
+
+The [new written proof](prime-dispersion-twisted-characters-and-dilations.md) applies the Dirichlet \(7/8\) zero-free half-plane directly to the signed linear remainder. Uniform twisted sums retain the actual truncated Möbius weight and the sharp product endpoints. The argument removes local characters of order at most \(n^{1/16-\delta}\) at the large prime across the original boxes, while retaining the entire small-conductor factor. A second reduction represents the remaining dense spectrum by finite differences along fixed small prime multipliers. The discarded part is \(O_\varepsilon(n^{47/48+\varepsilon})\), and the inverse multiplier is \(O_\kappa(n^\kappa)\) for any preassigned fixed \(\kappa>0\).
+
+The comparison using a separately verified Dirichlet \(1/2\) half-plane is identified in §3. The original frozen lemma and signed cancellation for the dense remainder remain open. The main items for review are the modulus-uniform contour shift in (1)–(4), the complete right prefix in (5)–(7), and the injective exponent box and orthogonality in (12)–(14).
+
+书面增量作用于原高导子线性和。固定偶数的稠密谱已改写成有限膨胀差分，实际膨胀权的抵消仍待证明。
