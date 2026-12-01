@@ -13,3 +13,15 @@ The lower bounds concern independent bounded model coefficients. The actual coef
 The independently reviewed Lean tool in #6873 verifies the finite Gram inequality used in round 18, equation (4). The Type-II prime-power replacement in #6618 is a separate Lean tool. Both are prepared for maintainer intake. [Finite Gram tool](../type2-finite-correlation-dispersion.md) · [Prime-power tool](../type2-prime-power-removal.md)
 
 新增解析范围、模型下界与本征算术权的区别见上表。Lean 审核覆盖有限 Gram 步骤和独立的素幂换权。原冻结余项及书面解析证明等待相应审核。
+
+## 2026-12-01 supplement after commit 61aa6cd
+
+| Written proof | Scope |
+| --- | --- |
+| [Primitive shared columns and dispersion in the original prime variable](primitive-shared-columns-and-prime-dispersion.md) | Combines the complete right Möbius prefix before Poisson and replaces the short-column spectral loss \(1+T/F\) by \(1+T/F^2\). Dispersion in the original prime \(p\) retains the signed left weights and bypasses the smooth-volume parameter. The strengthened quadratic model lower bound uses real signs, avoids the entire set of conductor primes, and survives on widely separated short-column pairs. |
+| [Common factors, external zero-free input and the linear model obstruction](prime-dispersion-common-factors-and-linear-obstruction.md) | Bounds common and cross factors, low correlation frequencies and the large-prime local average in the \(p\)-dispersion route. The zero-free half-plane gives a power gain for complete right prefixes. The independent-weight linear model has an \(\Omega(n)\) obstruction with the two original Poisson weights and the \((\log q)\mu(d)\) outer coefficient. |
+| [Complete right weights and the mixed zero frequency](prime-dispersion-complete-weights-and-zero-frequency.md) | Recovers the right truncated Möbius weight whenever \(qU/(eR_e)\ge n^\sigma\). The zero frequency in the resulting distinct-\(q\), distinct-\(j\) dispersion is \(O_{\eta,\varepsilon}(n^\varepsilon (U/e)^{-2\eta}PJ^2)\) for any \(0<\eta<1/8\). The left and right arithmetic weights can both be restricted to their large additive conductors. Large common right additive factors can be summed across the full correlation band. |
+
+Only the power estimates from restricted Möbius prefixes use the public zero-free half-plane \(\zeta(s)\ne0\) for \(\Re s>7/8\). The analytic transfer uses the reciprocal zeta bound in a strictly interior strip, Perron's formula and finite Euler factors. Shiu's bound supplies the logarithmic absolute-energy estimate. The remaining analytic statements and model constructions have written proofs with finite checks at the indicated steps. The earlier Lean review applies to the finite Gram tool. The remaining fixed-target gap is the signed nonzero-frequency average for distinct large primes and widely separated actual columns, together with any unclosed boxes in the original parameter range. [OpenAI zero-free theorem and Lean scope](https://github.com/openai/math/blob/main/lean/docs/003.md) · [Shiu](https://geodesic.mathdoc.fr/item/JRAM_1980__313_152201/)
+
+这次补充集中于原素数 \(p\) 分散。共享大素因子、大公因子和重组后的宽间距混合零频已有预算。代表盒的异大素因子非零频仍待结算。强线性模型下界允许每个导子独立指定短权。实际 Möbius 短权仍在导子之间共用。本轮材料为书面解析证明和所列有限核验，冻结引理仍开放。
