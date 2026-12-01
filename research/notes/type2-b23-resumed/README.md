@@ -41,3 +41,9 @@ The [new written proof](prime-dispersion-twisted-characters-and-dilations.md) ap
 The comparison using a separately verified Dirichlet \(1/2\) half-plane is identified in §3. The original frozen lemma and signed cancellation for the dense remainder remain open. The main items for review are the modulus-uniform contour shift in (1)–(4), the complete right prefix in (5)–(7), and the injective exponent box and orthogonality in (12)–(14).
 
 书面增量作用于原高导子线性和。固定偶数的稠密谱已改写成有限膨胀差分，实际膨胀权的抵消仍待证明。
+
+## Near-ratio transport and centered divisibility
+
+The [new proof](prime-dispersion-near-ratio-transport.md) uses ratios of primes from the same short interval. It transports the two terms to one integer column with a common sharp window, common Möbius weight \(w_U+w_{U/Z}\), and a centered prime-divisibility difference. Shiu's divisor moment bound controls the moving product endpoints even where \(P/Q\) has only a superlogarithmic margin. The transfer costs \(O_K(n(\log n)^{-K})\) across the original remaining boxes.
+
+In the high-conductor region \(F\le n^{549/1024-\eta}\) with fixed \(\eta>0\), a direct linear estimate leaves a single prime label with zero additive frequency removed. The joint CRT identity (15) makes the reciprocal phase independent of that label. Completion still reaches the original frequency scale. The signed nonzero-frequency estimate and the frozen lemma remain open.
