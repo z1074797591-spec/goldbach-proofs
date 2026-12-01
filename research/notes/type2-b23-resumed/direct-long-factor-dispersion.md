@@ -80,10 +80,10 @@ $$
 
 在 $V\gg Q$ 的盒中还能排除两种近邻。对固定行，若 $|q-q'|\le \sigma Q$，可用的 $q'$ 至多 $O(\sigma Q+1)$ 个，每个的总质量由 (2) 在 $a=q'$ 上控制。若 $|b/q-b'/q'|\le \sigma V/Q$，则对每个 $q'$ 把 $b'$ 限在长 $O(\sigma V)$ 的区间。证明 (2) 时已给出每个 $b'$ 上 $n^\varepsilon|\Pi_{q'}(b'u;N)|$ 的质量，所以在该区间求和得 $O_\varepsilon(n^\varepsilon(\sigma V/Q+1))$。累加 $q'$ 再乘固定侧的总质量，任一情形的完整相关预算均为
 
-$
+$$
  O_\varepsilon\left(n^\varepsilon TV^2
        \left(\sigma+Q^{-1}+Q/V\right)\right).                 \tag{3a}
-$
+$$
 
 在代表盒 $V/Q\asymp n^{7/40}$，取 $\sigma=n^{-1/100}$ 就有幂次节省。
 
